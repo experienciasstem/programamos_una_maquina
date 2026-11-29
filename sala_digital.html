@@ -595,7 +595,7 @@ body{background:#f8fafc;margin:0;padding:0;font-size:20px}
 #crear.sala .sala-hola svg{width:150px;height:110px;display:block;margin:0 auto 6px}
 </style>
 <section class="mc sala" id="crear" aria-labelledby="crear-t">
-    <div class="sim-head"><h3 id="crear-t">Sala digital de desafíos</h3><div class="mc-views" role="tablist" aria-label="Pasos para crear la misión"><button type="button" role="tab" data-step="0" aria-selected="true">1 · Escenario</button><button type="button" role="tab" data-step="1" disabled>2 · Personaje</button><button type="button" role="tab" data-step="2" disabled>3 · Meta</button><button type="button" role="tab" data-step="3" disabled>4 · Programar</button><button type="button" role="tab" data-step="4" disabled>5 · Guardar</button></div><p class="play-banner" hidden><span></span><button type="button" class="lc-btn">Jugar otra misión</button></p></div>
+    <div class="sim-head"><h3 id="crear-t">Sala digital de desafíos</h3><div class="mc-views" role="tablist" aria-label="Pasos para crear la misión"><button type="button" role="tab" data-step="0" aria-selected="true">1 · Escenario</button><button type="button" role="tab" data-step="1" disabled>2 · Personaje</button><button type="button" role="tab" data-step="2" disabled>3 · Meta</button><button type="button" role="tab" data-step="3" disabled>4 · Probar la misión</button><button type="button" role="tab" data-step="4" disabled>5 · Guardar</button></div><p class="play-banner" hidden><span></span><button type="button" class="lc-btn">Jugar otra misión</button></p></div>
     <div class="mc-inner">
       <div class="crear-pane">
         <h4 class="cr-q">Elijan el escenario</h4>
@@ -618,7 +618,7 @@ body{background:#f8fafc;margin:0;padding:0;font-size:20px}
             <div class="pick-row pick-goal" role="group" aria-label="Metas"></div>
             <p class="place-txt">Toquen una casilla libre para ubicar el objeto o lugar que tendrá que alcanzar.</p>
             <p class="place-msg cr-msg2" aria-live="polite"></p>
-            <div class="place-btns cr-nav"><button type="button" class="btn btn-secondary btn-sm" data-go="1">‹ Volver</button><button type="button" class="btn btn-primary btn-sm" data-go="3" disabled>Siguiente: programar ›</button></div>
+            <div class="place-btns cr-nav"><button type="button" class="btn btn-secondary btn-sm" data-go="1">‹ Volver</button><button type="button" class="btn btn-primary btn-sm" data-go="3" disabled>Siguiente: probar la misión ›</button></div>
           </div></div>
       </div>
       <div class="crear-pane" hidden>
@@ -1057,7 +1057,7 @@ body{background:#f8fafc;margin:0;padding:0;font-size:20px}
     saveBtn.addEventListener('click',function(){
       var n=nameIn.value.trim();
       if(!n){saveMsg.className='save-msg bad';saveMsg.textContent='Escriban un nombre para la misión antes de guardarla.';nameIn.focus();return;}
-      if(!P||!P.ed.seq.length||!probada){saveMsg.className='save-msg bad';saveMsg.textContent='Todavía no se puede guardar: en “Programar”, comprueben que el personaje llega a la meta.';return;}
+      if(!P||!P.ed.seq.length||!probada){saveMsg.className='save-msg bad';saveMsg.textContent='Todavía no se puede guardar: en “Probar la misión”, comprueben que el personaje llega a la meta.';return;}
       var m0={nombre:n,laberinto:sel.lab,personaje:sel.char,meta:sel.goal,salida:{x:sel.start.x,y:sel.start.y,d:sel.start.d},metaPos:{x:sel.pos.x,y:sel.pos.y},solucion:P.ed.seq.map(function(s){return {a:s.a,n:s.n};})};
       if(api.onSave){api.onSave(m0);return;}
       var st=MC.store(),m={id:editId||('m'+Date.now()),nombre:n,laberinto:sel.lab,personaje:sel.char,meta:sel.goal,salida:{x:sel.start.x,y:sel.start.y,d:sel.start.d},metaPos:{x:sel.pos.x,y:sel.pos.y},solucion:P.ed.seq.map(function(s){return {a:s.a,n:s.n};}),fecha:new Date().toISOString()};
