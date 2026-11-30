@@ -853,16 +853,18 @@ body{background:#f8fafc;margin:0;padding:0;font-size:20px}
       {t:'Misión 3',sub:'Una secuencia con un problema',level:{cols:5,rows:5,start:{x:0,y:4,d:0},goal:{x:3,y:1},obst:[[1,3],[2,3],[1,4],[4,1]]},rep:true,goal:'estrella',pre:[{a:'AVANZAR',n:3},{a:'GIRAR_IZQUIERDA',n:1},{a:'AVANZAR',n:3}]},
       {t:'Misión 4',sub:'Más de un camino',level:{cols:5,rows:5,start:{x:0,y:4,d:0},goal:{x:4,y:0},obst:[[2,2],[1,2],[2,1]]},rep:true,goal:'buzon',compare:true}
     ];
-    var tabs=host.querySelector('.mis-tabs'),title=host.querySelector('.mis-title'),play=host.querySelector('.mis-play'),panel=host.querySelector('.cmp-panel'),P,sols=[];
+    var tabs=host.querySelector('.mis-tabs'),title=host.querySelector('.mis-title'),play=host.querySelector('.mis-play'),panel=host.querySelector('.cmp-panel'),P,sols=[],memo={},cur=-1;
     MIS.forEach(function(m,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.id='mis-tab-'+i;b.setAttribute('aria-controls','mis-panel');b.textContent=m.t;b.addEventListener('click',function(){go(i);});
       b.addEventListener('keydown',function(e){var n=MIS.length,to=null;if(e.key==='ArrowRight')to=(i+1)%n;else if(e.key==='ArrowLeft')to=(i-1+n)%n;if(to!==null){e.preventDefault();go(to);tabs.children[to].focus();}});tabs.appendChild(b);});
     function go(i){
+      if(P&&cur>=0)memo[cur]=P.ed.seq.slice();cur=i;
       var m=MIS[i];panel.hidden=true;
       [].forEach.call(tabs.children,function(b,j){b.setAttribute('aria-selected',String(i===j));b.tabIndex=i===j?0:-1;});
       title.innerHTML='<strong>'+m.t+':</strong> '+m.sub;
       P=new MC.Play(play,{level:m.level,char:'robot',goal:m.goal,repeat:m.rep,maxH:290,hint:m.t+' · '+m.sub+'. Armen la secuencia y toquen “Ejecutar”.',onResult:function(r){if(m.compare&&r.ok)addSol();}});
       if(m.pre){P.ed.set(m.pre);P.extra.innerHTML='<button type="button" class="btn btn-outline btn-sm">Recargar la original</button>';P.extra.firstChild.addEventListener('click',function(){P.ed.set(m.pre);P.board.reset();P.updateStatus();P.clearResult();});}
       if(m.compare){P.extra.innerHTML='<button type="button" class="btn btn-secondary btn-sm" data-cmp>Comparar soluciones ('+sols.length+')</button>';P.extra.firstChild.addEventListener('click',function(){renderSols();panel.hidden=false;panel.querySelector('[data-close]').focus();});}
+      if(memo[i]&&memo[i].length){P.ed.set(memo[i]);P.updateStatus();}
     }
     function addSol(){var key=JSON.stringify(P.ed.seq);if(sols.some(function(s){return s.key===key;}))return;sols.push({c:P.ed.count(),html:P.ed.symbolsHTML(),key:key});var b=P.extra.querySelector('[data-cmp]');if(b)b.textContent='Comparar ('+sols.length+')';}
     function renderSols(){var tb=panel.querySelector('tbody');tb.innerHTML=sols.length?sols.map(function(s,i){return '<tr><td>'+(i+1)+'</td><td class="seq-cell">'+s.html+'</td><td>'+s.c.av+'</td><td>'+s.c.gi+'</td></tr>';}).join(''):'<tr class="empty-row"><td colspan="4">Cuando una secuencia llegue a la meta, aparecerá acá para compararla.</td></tr>';}
